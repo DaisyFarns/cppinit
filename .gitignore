@@ -1,2 +1,3 @@
-./build
-./.cashe
+# Build items
+build
+.cache
