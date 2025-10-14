@@ -4,19 +4,33 @@
 #include <string>
 #include <stdexcept>
 
-using namespace std;
+#include "file_writer.h"
 
 auto version = "0.1.0";
 
 class ArgumentParser {
   private:
+
+    std::string project_name;
+    
     int print_help() {
-      cout << "demo help" << endl;
+      std::cout << "demo help" << std::endl;
       return 0;
     }
 
     int print_version() {
-      cout << "cppinit: " << version << endl;
+      std::cout << "cppinit: " << version << std::endl;
+      return 0;
+    }
+
+    int create_project() {
+      std::cout << "Making project: " << this->project_name  << "..." << std::endl;
+
+      FileWriter f;
+
+      test();
+      
+      // How to declare classes in a header file?
       return 0;
     }
 
@@ -34,9 +48,7 @@ class ArgumentParser {
         }
       }
 
-      cout << "argc: " << argc << endl;
-
-      string project_name = "";
+      this->project_name = "";
       bool help = false;
       bool version = false;
 
@@ -55,26 +67,31 @@ class ArgumentParser {
         }
 
         else if (strncmp(this_arg, "-", 1) == 0) {
-          string error_string = "Unregonised argument: ";
+          std::string error_string = "Unregonised argument: ";
           error_string.append(this_arg);
           
-          throw runtime_error(error_string);
+          throw std::runtime_error(error_string);
         }
 
         // If project name has already been specifed
-        else if (!project_name.empty()) {
-          throw runtime_error(
+        else if (!this->project_name.empty()) {
+          throw std::runtime_error(
             "Only one project name can be specifed at a time"
           );
         }
 
         else {
-          project_name = this_arg;
+          this->project_name = this_arg;
         }
+
+        
       }
 
+      this->create_project();
+      
       return 0;
     }
+
 };
 
 int main(int argc, char* argv[]) {
@@ -82,7 +99,7 @@ int main(int argc, char* argv[]) {
     return ArgumentParser().parse_args(argc, argv);
   }
 
-  catch (const exception& e) {
-    cout << "cppinit: " << e.what() << endl;
+  catch (const std::exception& e) {
+    std::cout << "cppinit: " << e.what() << std::endl;
   }
 }
