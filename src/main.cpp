@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
+#include <vector>
 
 #include "file_writer.h"
 
@@ -26,11 +27,10 @@ class ArgumentParser {
     int create_project() {
       std::cout << "Making project: " << this->project_name  << "..." << std::endl;
 
-      FileWriter f;
+      FileWriter f((std::vector<std::string>()));
 
       test();
       
-      // How to declare classes in a header file?
       return 0;
     }
 
