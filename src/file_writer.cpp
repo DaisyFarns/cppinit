@@ -2,8 +2,11 @@
 
 #include <iostream>
 #include <string>
+#include <type_traits>
 #include <vector>
 #include <regex>
+#include <fstream>
+#include <filesystem>
 
 FileWriter::FileWriter(std::vector<std::string> lines) {
   this->lines = lines;
@@ -29,6 +32,14 @@ void FileWriter::debug_display() {
   }
 }
 
+void FileWriter::write_to_file(std::string filename) {
+  std::ofstream file(filename);
+
+  for (int i = 0; i < this->lines.size(); i++) {
+    file << this->lines[i] << std::endl;
+  }
+}
+
 void test() {
   std::vector<std::string> vec;
   vec.push_back("Hello world!");
@@ -44,4 +55,12 @@ void test() {
   std::cout << std::endl;
 
   f.debug_display();
+
+  f.write_to_file("alice.txt");
+
+  make_directory("myepicdir");
+}
+
+void make_directory(std::string directory_name) {
+  std::filesystem::create_directory(directory_name);
 }
