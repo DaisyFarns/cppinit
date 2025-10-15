@@ -3,9 +3,8 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
-#include <vector>
 
-#include "file_writer.h"
+#include "initialisation.h"
 
 auto version = "0.1.0";
 
@@ -27,10 +26,10 @@ class ArgumentParser {
     int create_project() {
       std::cout << "Making project: " << this->project_name  << "..." << std::endl;
 
-      FileWriter f((std::vector<std::string>()));
+      init::create_hello_world();
+      init::create_build_directory();
+      init::create_cmake_file(this->project_name);
 
-      test();
-      
       return 0;
     }
 
