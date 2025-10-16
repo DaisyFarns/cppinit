@@ -14,7 +14,9 @@ class ArgumentParser {
     std::string project_name;
     
     int print_help() {
-      std::cout << "demo help" << std::endl;
+      std::cout << "cppinit PROJECT: Initalise C++ CMake project" << std::endl;
+      std::cout << "Use a project name as a argument to make a C++ project" << std::endl;
+      std::cout << "that can be easily managed" << std::endl;
       return 0;
     }
 
